@@ -81,6 +81,18 @@ var foundryUser = subscriptionResourceId(
   'Microsoft.Authorization/roleDefinitions',
   '53ca6127-db72-4b80-b1b0-d745d6d5456d'
 )
+var logAnalyticsReader = subscriptionResourceId(
+  'Microsoft.Authorization/roleDefinitions',
+  '73c42c96-874c-492b-b04d-ab87d138a893'
+)
+var reader = subscriptionResourceId(
+  'Microsoft.Authorization/roleDefinitions',
+  'acdd72a7-3385-48ef-bd42-f606fba81ae7'
+)
+var privilegedMonitoringDataReader = subscriptionResourceId(
+  'Microsoft.Authorization/roleDefinitions',
+  'dbc9c667-e97f-4491-aee6-90b9cf960190'
+)
 
 resource identity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
   name: identityName
@@ -555,6 +567,43 @@ resource deployerFoundryUser 'Microsoft.Authorization/roleAssignments@2022-04-01
     roleDefinitionId: foundryUser
   }
 }
+
+// Scheduled trace evaluation rules run as the project's managed identity.
+resource projectIdentityFoundryUser 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(ai.id, project.id, foundryUser)
+  scope: ai
+  properties: {
+    principalId: project.identity.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: foundryUser
+  }
+}
+
+// Trace evaluations read the agent's spans, including captured message content,
+// from Application Insights as the project's managed identity.
+resource projectIdentityInsightsRoles 'Microsoft.Authorization/roleAssignments@2022-04-01' = [
+  for role in [reader, privilegedMonitoringDataReader]: {
+    name: guid(insights.id, project.id, role)
+    scope: insights
+    properties: {
+      principalId: project.identity.principalId
+      principalType: 'ServicePrincipal'
+      roleDefinitionId: role
+    }
+  }
+]
+
+resource projectIdentityLogsRoles 'Microsoft.Authorization/roleAssignments@2022-04-01' = [
+  for role in [logAnalyticsReader, privilegedMonitoringDataReader]: {
+    name: guid(logs.id, project.id, role)
+    scope: logs
+    properties: {
+      principalId: project.identity.principalId
+      principalType: 'ServicePrincipal'
+      roleDefinitionId: role
+    }
+  }
+]
 
 output AZURE_RESOURCE_GROUP string = resourceGroup().name
 output AZURE_LOCATION string = location

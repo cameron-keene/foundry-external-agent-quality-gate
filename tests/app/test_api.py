@@ -89,3 +89,44 @@ def test_production_rejects_caller_controlled_or_forged_roles() -> None:
         assert exc.status_code == 401
     else:
         raise AssertionError("Production role selection must require trusted claims")
+
+
+def test_message_content_is_captured_on_the_agent_span_only_when_enabled(monkeypatch) -> None:
+    import dataclasses
+    import json
+    from types import SimpleNamespace
+
+    import app.main as main
+
+    class RecordingSpan:
+        def __init__(self) -> None:
+            self.attributes: dict[str, str] = {}
+
+        def set_attribute(self, key: str, value: str) -> None:
+            self.attributes[key] = value
+
+    recorder = RecordingSpan()
+    monkeypatch.setattr(main, "trace", SimpleNamespace(get_current_span=lambda: recorder))
+    request = {
+        "message": "What is the standard return window?",
+        "history": [{"role": "user", "content": "Hi"}, {"role": "assistant", "content": "Hello"}],
+    }
+
+    client.post("/chat", headers={"X-Demo-Role": "junior"}, json=request)
+    assert recorder.attributes == {}
+
+    enabled = dataclasses.replace(main.settings, capture_message_content=True)
+    monkeypatch.setattr(main, "settings", enabled)
+    response = client.post("/chat", headers={"X-Demo-Role": "junior"}, json=request)
+
+    inputs = json.loads(recorder.attributes["gen_ai.input.messages"])
+    outputs = json.loads(recorder.attributes["gen_ai.output.messages"])
+    assert [m["role"] for m in inputs] == ["user", "assistant", "user"]
+    assert inputs[-1]["parts"] == [{"type": "text", "content": request["message"]}]
+    assert outputs == [
+        {
+            "role": "assistant",
+            "parts": [{"type": "text", "content": response.json()["answer"]}],
+            "finish_reason": "stop",
+        }
+    ]

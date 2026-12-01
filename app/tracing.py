@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import logging
 import os
-from collections.abc import Callable, Iterator, Mapping
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from contextlib import contextmanager
 from functools import wraps
 from typing import Any
@@ -32,6 +33,19 @@ tracer = trace.get_tracer("external-agent-quality-gate")
 
 def prompt_fingerprint(value: str) -> str:
     return hashlib.sha256(value.encode("utf-8")).hexdigest()[:16]
+
+
+def genai_messages(
+    messages: Sequence[tuple[str, str]], finish_reason: str | None = None
+) -> str:
+    """Serialize messages in the OpenTelemetry GenAI semantic-convention format."""
+    items: list[dict[str, Any]] = []
+    for role, content in messages:
+        item: dict[str, Any] = {"role": role, "parts": [{"type": "text", "content": content}]}
+        if finish_reason:
+            item["finish_reason"] = finish_reason
+        items.append(item)
+    return json.dumps(items)
 
 
 @contextmanager

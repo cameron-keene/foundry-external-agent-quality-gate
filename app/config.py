@@ -13,6 +13,10 @@ class Settings:
     azure_search_index: str = os.getenv("AZURE_SEARCH_INDEX", "corpus-prod")
     # Must match the otel_agent_id used when registering the external agent in Foundry.
     otel_agent_id: str = os.getenv("OTEL_AGENT_ID", "external-agent-quality-gate")
+    # Opt-in: records user and agent text on the invoke_agent span for Foundry trace evaluation.
+    capture_message_content: bool = (
+        os.getenv("CAPTURE_MESSAGE_CONTENT", "false").lower() == "true"
+    )
     demo_role_header_enabled: bool = (
         os.getenv("DEMO_ROLE_HEADER_ENABLED", "true" if app_env == "local" else "false").lower()
         == "true"

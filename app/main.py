@@ -8,12 +8,13 @@ from typing import Annotated
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from opentelemetry import trace
 from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
 
 from app.config import settings
 from app.graph import agent
 from app.models import ChatRequest, ChatResponse, DemoRole
-from app.tracing import prompt_fingerprint, span
+from app.tracing import genai_messages, prompt_fingerprint, span
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB_DIR = ROOT / "web"
@@ -90,6 +91,18 @@ async def chat(
                 "role": role,
             }
         )
+        if settings.capture_message_content:
+            active = trace.get_current_span()
+            active.set_attribute(
+                "gen_ai.input.messages",
+                genai_messages(
+                    [(m.role, m.content) for m in request.history] + [("user", request.message)]
+                ),
+            )
+            active.set_attribute(
+                "gen_ai.output.messages",
+                genai_messages([("assistant", result["answer"])], finish_reason="stop"),
+            )
     return ChatResponse(
         answer=result["answer"],
         intent=result["intent"],

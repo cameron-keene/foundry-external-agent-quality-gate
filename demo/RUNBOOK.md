@@ -18,9 +18,9 @@ Expected setup time: under 10 minutes.
 ## 0-2 minutes: Meet the external agent
 
 - Show the chat UI's **Synthetic demo data** banner and role selector.
-- Ask a `junior` role how to complete the fictional opening checklist.
+- Ask as `junior`: "What is the standard return window?"
 - Show the grounded answer and cited document IDs.
-- Ask for a senior-only cash-office procedure as a junior and confirm it is not revealed.
+- Ask as `junior`: "What is the staff override policy?" and confirm the senior-only procedure is not revealed; switch to `senior` and ask again.
 
 Talk track: the agent is a normal LangGraph application on App Service. It does not have to move into Foundry Agent Service.
 

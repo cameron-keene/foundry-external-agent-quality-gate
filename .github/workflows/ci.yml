@@ -87,7 +87,7 @@ jobs:
           curl --fail --silent --show-error \
             -H "Content-Type: application/json" \
             -H "X-Demo-Role: junior" \
-            -d '{"session_id":"ci-smoke","message":"How do I complete the opening checklist?"}' \
+            -d '{"message":"What is the standard return window?"}' \
             "$AGENT_STAGING_ENDPOINT/chat"
       - name: Live evaluation gate
         env:

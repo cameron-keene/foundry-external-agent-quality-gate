@@ -1,0 +1,13 @@
+azure-identity>=1.19,<2
+azure-monitor-opentelemetry>=1.6,<2
+azure-search-documents>=11.6,<12
+fastapi>=0.115,<1
+httpx>=0.28,<1
+langgraph>=1.0.10,<2
+langchain-core>=1.2.22,<2
+openai>=1.60,<2
+opentelemetry-api>=1.30,<2
+opentelemetry-instrumentation-fastapi>=0.51b0,<1
+pydantic-settings>=2.7,<3
+pyyaml>=6.0,<7
+uvicorn[standard]>=0.34,<1

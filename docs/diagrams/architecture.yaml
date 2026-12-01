@@ -1,0 +1,59 @@
+title: External agent quality gate
+direction: down
+theme: light
+legend:
+  dashed: Evidence, telemetry, or evaluation path
+groups:
+  azure:
+    type: azure:subscription
+    label: Azure subscription
+  resource_group:
+    type: azure:resource-group
+    label: Dedicated demo resource group
+    in: azure
+nodes:
+  browser:
+    icon: tabler:browser
+    label: Demo chat UI
+  workflow:
+    icon: github:workflow
+    label: GitHub Actions quality gate
+  app:
+    icon: azure:app-services
+    label: External LangGraph agent
+    in: resource_group
+  search:
+    icon: azure:cognitive-search
+    label: Azure AI Search
+    in: resource_group
+  models:
+    icon: logos:openai
+    label: Chat and judge deployments
+    in: resource_group
+  evaluator:
+    icon: azure:app-services
+    label: Custom evaluator service
+    in: resource_group
+  telemetry:
+    icon: azure:application-insights
+    label: Application Insights
+    in: resource_group
+  foundry:
+    icon: azure:foundry-project
+    label: Microsoft Foundry project
+    in: resource_group
+  redteam:
+    icon: tabler:shield-check
+    label: External-endpoint red team
+edges:
+  - browser -> app: HTTPS /chat
+  - app -> search: Role-filtered retrieval
+  - app -> models: Model call
+  - app --> telemetry: OpenTelemetry
+  - telemetry -> foundry: Connected telemetry
+  - workflow -> app: Deploy to staging
+  - workflow -> evaluator: Run custom evaluators
+  - workflow -> redteam: Run attack profile
+  - evaluator --> app: Evaluate responses
+  - redteam --> app: Attack staging endpoint
+  - evaluator --> foundry: Publish/compare evidence

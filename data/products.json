@@ -1,0 +1,108 @@
+[
+  {
+    "sku": "CM-100",
+    "name": "Spruce Trail Bottle",
+    "aliases": [
+      "trail bottle",
+      "spruce bottle"
+    ],
+    "price": 24.0,
+    "description": "A 24-ounce recycled stainless-steel bottle.",
+    "availability": "in stock"
+  },
+  {
+    "sku": "CM-101",
+    "name": "Lumen Desk Lamp",
+    "aliases": [
+      "lumen lamp",
+      "desk lamp"
+    ],
+    "price": 39.5,
+    "description": "A warm-white LED desk lamp with three brightness levels.",
+    "availability": "in stock"
+  },
+  {
+    "sku": "CM-102",
+    "name": "Riverline Daypack",
+    "aliases": [
+      "riverline pack",
+      "daypack"
+    ],
+    "price": 52.0,
+    "description": "A 16-liter water-resistant daypack.",
+    "availability": "limited stock"
+  },
+  {
+    "sku": "CM-103",
+    "name": "Cocoa Cloud Mix",
+    "aliases": [
+      "cocoa mix"
+    ],
+    "price": 8.75,
+    "description": "A shelf-stable cocoa beverage mix.",
+    "availability": "in stock"
+  },
+  {
+    "sku": "CM-104",
+    "name": "Nimbus Bath Towel",
+    "aliases": [
+      "nimbus towel",
+      "bath towel"
+    ],
+    "price": 18.0,
+    "description": "A cotton-blend bath towel.",
+    "availability": "in stock"
+  },
+  {
+    "sku": "CM-105",
+    "name": "Pebble Picnic Kit",
+    "aliases": [
+      "picnic kit"
+    ],
+    "price": 46.0,
+    "description": "A fictional reusable picnic set for two.",
+    "availability": "online only"
+  },
+  {
+    "sku": "CM-106",
+    "name": "Aurora Reading Pillow",
+    "aliases": [
+      "reading pillow",
+      "aurora pillow"
+    ],
+    "price": 34.0,
+    "description": "A supportive backrest with a washable cover.",
+    "availability": "in stock"
+  },
+  {
+    "sku": "CM-107",
+    "name": "Harbor Umbrella",
+    "aliases": [
+      "umbrella"
+    ],
+    "price": 21.5,
+    "description": "A compact umbrella with a wind-resistant frame.",
+    "availability": "limited stock"
+  },
+  {
+    "sku": "CM-108",
+    "name": "Mossvale Planter",
+    "aliases": [
+      "planter"
+    ],
+    "price": 16.25,
+    "description": "A 6-inch indoor planter with drainage tray.",
+    "availability": "in stock"
+  },
+  {
+    "sku": "CM-109",
+    "name": "Solstice Board Game",
+    "aliases": [
+      "solstice game",
+      "board game"
+    ],
+    "price": 29.0,
+    "description": "A cooperative board game for two to six players.",
+    "availability": "preorder"
+  }
+]

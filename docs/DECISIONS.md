@@ -9,7 +9,7 @@
 
 ## Region and project choice
 
-`eastus2` is the initial demo candidate because both the current MCAPS demo resource and supported cloud red-teaming availability are centered there. Final deployment checks quota and the model catalog at `azd up` time; the infrastructure remains region-parameterized.
+`eastus2` remains a useful default for organizations that use Foundry cloud red teaming. The validation deployment used `westus3` because the target subscription had zero App Service S1/P0v3 quota in `eastus2`. The infrastructure remains region-parameterized, so adopters should choose a region from the current evaluation/red-team/model catalog intersection and their own quota.
 
 The checked-in template provisions an isolated resource group. Reusing an existing internal Foundry project is a deployment-time convenience, not a repository requirement.
 
@@ -28,4 +28,5 @@ The custom evaluator service exposes an HTTP API. The offline gate calls it dire
 
 1. The repository is intentionally generic and public-ready; customer-specific names and deployment details are excluded.
 2. The external agent cannot be cloud-red-teamed as a non-Foundry agent with the current service. The equivalent local external-endpoint scan is mandatory; the hosted cloud scan is an optional cross-check.
-3. The source can be adapted to any existing agent, but this repository does not embed or infer private Sage implementation details.
+3. The source can be adapted to any existing agent, but this repository does not embed or infer private implementation details from an adopter's deployment.
+4. Baseline, Balanced, and Quality router modes use the identical synthetic suite for comparability. Wellness-specific scores are reported as a category; a Quality-only subset is not presented as an overall route comparison.

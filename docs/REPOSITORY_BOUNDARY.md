@@ -17,6 +17,6 @@ Never commit:
 - credentials, tokens, keys, connection strings, OIDC subject details, or deployment outputs;
 - real documents, images, invoices, products, prices, or account data;
 - unredacted traces containing prompts or tool outputs;
-- customer-specific Sage source or presenter notes.
+- customer-specific source code or presenter notes.
 
 Before making the repository public or tagging a release, scan both the working tree and full Git history. Keep migration notes for an existing internal agent in a separate private location.

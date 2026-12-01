@@ -1,0 +1,20 @@
+trigger: none
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  PYTHON_VERSION: "3.11"
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: $(PYTHON_VERSION)
+  - script: python -m pip install -e ".[dev]"
+    displayName: Install
+  - script: python -m pytest
+    displayName: Tests
+  - script: python eval/run_offline_eval.py
+    displayName: Evaluation gate
+  - script: python redteam/run_redteam.py
+    displayName: Red-team gate

@@ -1,0 +1,422 @@
+{
+  "name": "architecture",
+  "width": 880,
+  "scale": 1,
+  "theme": "light",
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "canvas": {
+    "width": 783,
+    "height": 1577
+  },
+  "display": {
+    "width": 783,
+    "height": 1577
+  },
+  "vendors": [
+    "azure"
+  ],
+  "rubrics": [
+    "conventions-azure.md"
+  ],
+  "score": 98.8,
+  "pass": true,
+  "hard": {
+    "overlaps": 0,
+    "edgesThroughNodes": 0,
+    "edgesThroughHeaders": 0,
+    "edgesThroughLabels": 0,
+    "offCanvas": 0,
+    "contrastFailures": 0
+  },
+  "dimensions": {
+    "conventions": {
+      "score": 100,
+      "weight": 0.15,
+      "metrics": {
+        "vendors": "azure",
+        "title": "yes",
+        "legendMissing": 0,
+        "shortNames": 0,
+        "longAwsLabels": 0,
+        "calloutSizes": 0,
+        "c4Elements": 0,
+        "c4Relations": 0,
+        "recolored": 0,
+        "gcpIconMismatches": 0
+      }
+    },
+    "layout": {
+      "score": 94,
+      "weight": 0.15,
+      "metrics": {
+        "forwardPct": 100,
+        "againstFlow": 0,
+        "crossings": 0,
+        "holePct": 11,
+        "aspect": 0.5,
+        "longEdges": 2,
+        "edgeMedianPx": 403,
+        "edgeMaxPx": 1124,
+        "specOrderPct": 100,
+        "fallback": "none"
+      }
+    },
+    "grid": {
+      "score": 97,
+      "weight": 0.1,
+      "metrics": {
+        "raggedLayers": 0,
+        "jogs": 0,
+        "offCenterGroups": 1,
+        "gapCv": 0.03,
+        "gapMinPx": 149,
+        "gapMaxPx": 159
+      }
+    },
+    "flow": {
+      "score": 100,
+      "weight": 0.2,
+      "metrics": {
+        "hiddenHeads": 0,
+        "headsOnBends": 0,
+        "shortEnds": 0,
+        "sharedTrunks": 0,
+        "steps": 0,
+        "stepInversions": 0,
+        "bidirectional": 0,
+        "undirected": 0,
+        "unlabelledCrossings": 0,
+        "unconnected": 0
+      }
+    },
+    "overlap": {
+      "score": 100,
+      "weight": 0.2,
+      "metrics": {
+        "edgesThroughNodes": 0,
+        "labelsOverNodesOrLabels": 0,
+        "nodesColliding": 0,
+        "edgesThroughHeaders": 0,
+        "edgesThroughLabels": 0,
+        "offCanvas": 0,
+        "badgeOverlaps": 0,
+        "nestingProblems": 0
+      }
+    },
+    "quality": {
+      "score": 100,
+      "weight": 0.2,
+      "metrics": {
+        "width": 880,
+        "nodeLabelPx": 13,
+        "smallestTextPx": 11.5,
+        "iconPx": 48,
+        "contrastFailures": 0,
+        "contrastMin": 4.6,
+        "themes": "light,dark",
+        "nodes": 9,
+        "edges": 11,
+        "groups": 2
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "layout.long-edge",
+      "dimension": "layout",
+      "severity": "minor",
+      "subjects": [
+        "e1"
+      ],
+      "evidence": {
+        "edge": "browser -> app",
+        "lengthPx": 1022,
+        "medianPx": 403
+      },
+      "claim": "browser -> app is 1022px, 2.5x the median edge",
+      "fixes": [
+        "move \"browser\" or \"app\" next to the other in the nodes list"
+      ]
+    },
+    {
+      "id": "layout.long-edge",
+      "dimension": "layout",
+      "severity": "minor",
+      "subjects": [
+        "e6"
+      ],
+      "evidence": {
+        "edge": "workflow -> app",
+        "lengthPx": 1124,
+        "medianPx": 403
+      },
+      "claim": "workflow -> app is 1124px, 2.8x the median edge",
+      "fixes": [
+        "move \"workflow\" or \"app\" next to the other in the nodes list"
+      ]
+    },
+    {
+      "id": "grid.off-center",
+      "dimension": "grid",
+      "severity": "minor",
+      "subjects": [
+        "resource_group"
+      ],
+      "evidence": {
+        "leftPx": 20,
+        "rightPx": 215
+      },
+      "claim": "the content of \"resource_group\" sits 97.5px off center (left 20, right 215)",
+      "fixes": [
+        "shorten the label of \"resource_group\" so it does not widen the frame"
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "browser",
+      "kind": "node",
+      "label": "Demo chat UI",
+      "box": {
+        "x": 45,
+        "y": 83.5,
+        "w": 84,
+        "h": 71
+      }
+    },
+    {
+      "id": "workflow",
+      "kind": "node",
+      "label": "GitHub Actions quality gate",
+      "box": {
+        "x": 345,
+        "y": 75,
+        "w": 93,
+        "h": 88
+      }
+    },
+    {
+      "id": "app",
+      "kind": "node",
+      "label": "External LangGraph agent",
+      "box": {
+        "x": 322,
+        "y": 900,
+        "w": 122,
+        "h": 88
+      }
+    },
+    {
+      "id": "search",
+      "kind": "node",
+      "label": "Azure AI Search",
+      "box": {
+        "x": 68,
+        "y": 1145.5,
+        "w": 100,
+        "h": 71
+      }
+    },
+    {
+      "id": "models",
+      "kind": "node",
+      "label": "Chat and judge deployments",
+      "box": {
+        "x": 208,
+        "y": 1137,
+        "w": 94,
+        "h": 88
+      }
+    },
+    {
+      "id": "evaluator",
+      "kind": "node",
+      "label": "Custom evaluator service",
+      "box": {
+        "x": 411,
+        "y": 663,
+        "w": 109,
+        "h": 88
+      }
+    },
+    {
+      "id": "telemetry",
+      "kind": "node",
+      "label": "Application Insights",
+      "box": {
+        "x": 342,
+        "y": 1145.5,
+        "w": 121,
+        "h": 71
+      }
+    },
+    {
+      "id": "foundry",
+      "kind": "node",
+      "label": "Microsoft Foundry project",
+      "box": {
+        "x": 365,
+        "y": 1374,
+        "w": 114,
+        "h": 88
+      }
+    },
+    {
+      "id": "redteam",
+      "kind": "node",
+      "label": "External-endpoint red team",
+      "box": {
+        "x": 337,
+        "y": 312,
+        "w": 110,
+        "h": 88
+      }
+    },
+    {
+      "id": "azure",
+      "kind": "group",
+      "label": "Azure subscription",
+      "box": {
+        "x": 28,
+        "y": 559,
+        "w": 727,
+        "h": 943
+      }
+    },
+    {
+      "id": "resource_group",
+      "kind": "group",
+      "label": "Dedicated demo resource group",
+      "box": {
+        "x": 48,
+        "y": 611,
+        "w": 687,
+        "h": 871
+      }
+    },
+    {
+      "id": "e1",
+      "kind": "edge",
+      "label": "browser -> app: HTTPS /chat",
+      "box": {
+        "x": 87,
+        "y": 154.5,
+        "w": 276,
+        "h": 745.5
+      }
+    },
+    {
+      "id": "e2",
+      "kind": "edge",
+      "label": "app -> search: Role-filtered retrieval",
+      "box": {
+        "x": 118,
+        "y": 988,
+        "w": 245,
+        "h": 157.5
+      }
+    },
+    {
+      "id": "e3",
+      "kind": "edge",
+      "label": "app -> models: Model call",
+      "box": {
+        "x": 255,
+        "y": 988,
+        "w": 108,
+        "h": 149
+      }
+    },
+    {
+      "id": "e4",
+      "kind": "edge",
+      "label": "app -> telemetry: OpenTelemetry",
+      "box": {
+        "x": 403,
+        "y": 988,
+        "w": 0,
+        "h": 157.5
+      }
+    },
+    {
+      "id": "e5",
+      "kind": "edge",
+      "label": "telemetry -> foundry: Connected telemetry",
+      "box": {
+        "x": 403,
+        "y": 1216.5,
+        "w": 0,
+        "h": 157.5
+      }
+    },
+    {
+      "id": "e6",
+      "kind": "edge",
+      "label": "workflow -> app: Deploy to staging",
+      "box": {
+        "x": 184,
+        "y": 163,
+        "w": 208,
+        "h": 737
+      }
+    },
+    {
+      "id": "e7",
+      "kind": "edge",
+      "label": "workflow -> evaluator: Run custom evaluators",
+      "box": {
+        "x": 392,
+        "y": 163,
+        "w": 165,
+        "h": 500
+      }
+    },
+    {
+      "id": "e8",
+      "kind": "edge",
+      "label": "workflow -> redteam: Run attack profile",
+      "box": {
+        "x": 392,
+        "y": 163,
+        "w": 0,
+        "h": 149
+      }
+    },
+    {
+      "id": "e9",
+      "kind": "edge",
+      "label": "evaluator -> app: Evaluate responses",
+      "box": {
+        "x": 403,
+        "y": 751,
+        "w": 63,
+        "h": 149
+      }
+    },
+    {
+      "id": "e10",
+      "kind": "edge",
+      "label": "redteam -> app: Attack staging endpoint",
+      "box": {
+        "x": 392,
+        "y": 400,
+        "w": 11,
+        "h": 500
+      }
+    },
+    {
+      "id": "e11",
+      "kind": "edge",
+      "label": "evaluator -> foundry: Publish/compare evidence",
+      "box": {
+        "x": 441,
+        "y": 751,
+        "w": 112,
+        "h": 623
+      }
+    }
+  ]
+}

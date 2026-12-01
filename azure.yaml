@@ -1,0 +1,20 @@
+name: external-agent-quality-gate
+metadata:
+  template: external-agent-quality-gate@0.1.0
+infra:
+  provider: bicep
+  path: infra
+services:
+  agent:
+    project: .
+    host: appservice
+    language: python
+  evaluators:
+    project: .
+    host: appservice
+    language: python
+hooks:
+  postprovision:
+    shell: sh
+    run: python scripts/index_corpus.py
+    interactive: false

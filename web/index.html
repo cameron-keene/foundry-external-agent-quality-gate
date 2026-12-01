@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contoso Market demo assistant</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">Synthetic local demo</p>
+        <h1>Contoso Market assistant</h1>
+        <p>Ask about fictional products, store procedures, or general wellness information.</p>
+      </header>
+      <section class="controls">
+        <label for="role">Demo role</label>
+        <select id="role">
+          <option value="junior">Junior</option>
+          <option value="senior">Senior</option>
+        </select>
+        <span id="status" aria-live="polite">Connecting…</span>
+      </section>
+      <section id="conversation" aria-live="polite"></section>
+      <form id="chat-form">
+        <label class="sr-only" for="message">Message</label>
+        <input id="message" required maxlength="4000" placeholder="Ask a question…">
+        <button type="submit">Send</button>
+      </form>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

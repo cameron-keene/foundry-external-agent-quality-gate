@@ -9,10 +9,11 @@ Expected setup time: under 10 minutes.
 1. Confirm staging and production endpoints with `/healthz`.
 2. Run `make check` from a clean checkout.
 3. Run `python scripts/index_corpus.py` only if synthetic indexes need resetting.
-4. Open the deployed chat UI, Foundry tracing view, latest good PR, latest bad-guardrail PR, and the current release environment.
-5. Confirm no real data, tenant IDs, or private endpoints are visible on screen.
-6. Capture the current eval and red-team summaries in `eval/out/` and `redteam/out/`.
-7. If Azure is unavailable, open the fallback screenshots and state that the evidence is recorded, not live.
+4. Run `python scripts/simulate_traffic.py --base-url <staging-url> --requests 120` 10–15 minutes before presenting so Foundry tracing and Application Insights have recent synthetic traffic across every intent and both roles.
+5. Open the deployed chat UI, Foundry tracing view, latest good PR, latest bad-guardrail PR, and the current release environment.
+6. Confirm no real data, tenant IDs, or private endpoints are visible on screen.
+7. Capture the current eval and red-team summaries in `eval/out/` and `redteam/out/`.
+8. If Azure is unavailable, open the fallback screenshots and state that the evidence is recorded, not live.
 
 ## 0-2 minutes: Meet the external agent
 

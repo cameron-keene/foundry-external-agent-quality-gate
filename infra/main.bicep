@@ -21,6 +21,9 @@ param agentModelName string = 'gpt-4.1-nano'
 @description('Agent chat model version.')
 param agentModelVersion string = '2025-04-14'
 
+@description('Agent chat capacity in thousands of tokens per minute. Global Standard bills per token, so headroom avoids 429s under simulated traffic.')
+param agentModelCapacity int = 300
+
 @description('Evaluator judge model.')
 param judgeModelName string = 'gpt-4.1'
 
@@ -173,7 +176,7 @@ resource agentDeployment 'Microsoft.CognitiveServices/accounts/deployments@2025-
   name: 'agent-chat'
   sku: {
     name: 'GlobalStandard'
-    capacity: 10
+    capacity: agentModelCapacity
   }
   properties: {
     model: {

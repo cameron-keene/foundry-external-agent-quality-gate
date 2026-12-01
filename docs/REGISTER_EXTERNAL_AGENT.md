@@ -20,17 +20,20 @@ Raw prompts and tool outputs are not recorded by default.
 
 In the Foundry portal for the selected project, open the observability/tracing connection settings and select the dedicated Application Insights resource. Verify that a synthetic request appears in the trace explorer with a parent application span and child model/search/tool spans.
 
-## 3. Register the external endpoint
+## 3. Register the external agent
 
-Use the currently supported Foundry **external agent** registration experience in the portal. Set:
+Foundry [external agent registration](https://learn.microsoft.com/azure/foundry/agents/how-to/register-external-agent) stores only metadata; it doesn't host, proxy or invoke the agent. Foundry matches traces to the registration by `gen_ai.agent.id` on the root `invoke_agent` span. The app sets it from `OTEL_AGENT_ID` (default `external-agent-quality-gate`).
 
-- display name to a generic sample name;
-- endpoint to the staging or production `/chat` route;
-- authentication mode to Microsoft Entra or the network policy appropriate to the demo;
-- health endpoint to `/healthz`;
-- ownership and environment tags to `demo` and `synthetic`.
+Requires the **Foundry User** role on the project; no Entra admin role is needed.
 
-If the portal flow or API name changes, record the verified equivalent in `docs/DECISIONS.md`.
+```bash
+export FOUNDRY_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
+python scripts/register_external_agent.py
+```
+
+Or in the portal: **Build > Agents > New agent > Link external agent**, using the same OpenTelemetry ID.
+
+Foundry agents are integrated with Microsoft Agent 365, so the registration can also be reviewed by IT under **Agents** in the Microsoft 365 admin center. Full Agent 365 SDK onboarding (Entra agent identity blueprint) needs Global Administrator or Agent ID Developer and is out of scope for this sample.
 
 ## 4. Evaluate
 

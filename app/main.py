@@ -73,8 +73,11 @@ async def chat(
         trusted_app_service_claims=settings.trusted_app_service_claims,
     )
     with span(
-        "agent.chat",
+        f"invoke_agent {settings.otel_agent_id}",
         {
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.id": settings.otel_agent_id,
+            "gen_ai.agent.name": settings.otel_agent_id,
             "demo.role": role,
             "demo.prompt_fingerprint": prompt_fingerprint(request.message),
             "demo.history_count": len(request.history),

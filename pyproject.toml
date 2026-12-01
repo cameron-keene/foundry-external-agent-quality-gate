@@ -33,6 +33,9 @@ dev = [
   "pytest-asyncio>=0.25,<1",
   "ruff>=0.9,<1",
 ]
+register = [
+  "azure-ai-projects>=2.11,<3",
+]
 redteam = [
   "pyrit>=0.8,<1",
 ]

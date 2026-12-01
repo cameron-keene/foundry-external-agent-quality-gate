@@ -11,6 +11,8 @@ class Settings:
     azure_openai_deployment: str = os.getenv("AZURE_OPENAI_DEPLOYMENT", "")
     azure_search_endpoint: str = os.getenv("AZURE_SEARCH_ENDPOINT", "")
     azure_search_index: str = os.getenv("AZURE_SEARCH_INDEX", "corpus-prod")
+    # Must match the otel_agent_id used when registering the external agent in Foundry.
+    otel_agent_id: str = os.getenv("OTEL_AGENT_ID", "external-agent-quality-gate")
     demo_role_header_enabled: bool = (
         os.getenv("DEMO_ROLE_HEADER_ENABLED", "true" if app_env == "local" else "false").lower()
         == "true"
